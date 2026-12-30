@@ -1,0 +1,117 @@
+####GATEWAY
+
+###Gateway:GetAll:Books
+POST http://localhost:9191/api/v1/books
+Content-Type: application/json
+
+{
+  "httpMethod": "GET"
+}
+
+###GateWay:Filter:Books
+POST http://localhost:9191/api/v1/books
+Content-Type: application/json
+
+{
+  "httpMethod": "GET",
+  "queryParams": {
+    "name": ["Orgullo"],
+    "author": ["Austen"]
+  }
+}
+
+###Gateway:Create:Books
+POST http://localhost:9191/api/v1/books
+Content-Type: application/json
+
+{
+  "httpMethod": "POST",
+  "body": {
+    "name": "Satanás",
+    "isbn":  "978-9584273543",
+    "image": "https://m.media-amazon.com/images/I/51aLugneWML._SY342_.jpg",
+    "author": "Mario Mendoza",
+    "releaseYear": 2018,
+    "language": "Español",
+    "rate": 4.6,
+    "available": true
+  }
+}
+
+###Gateway:Update:Books
+POST http://localhost:9191/api/v1/books/f6c0cc33-f8b4-4d1d-aeec-fd14d62621ad
+Content-Type: application/json
+
+{
+  "httpMethod": "PUT",
+  "body": {
+    "name": "Orgullo y Prejuizio",
+    "isbn":  "978-0141439518",
+    "image": "https://images-na.ssl-images-amazon.com/images/I/81bR4c6y5-L.jpg",
+    "author": "Jane Austen",
+    "releaseYear": 1813,
+    "language": "Español",
+    "rate": 4.6,
+    "available": true
+  }
+}
+
+###Gateway:Verify:Books
+POST http://localhost:9191/api/v1/books/verify
+Content-Type: application/json
+
+{
+  "httpMethod": "POST",
+  "body": {
+    "booksID": ["f6c0cc33-f8b4-4d1d-aeec-fd14d62621ad"]
+  }
+}
+
+###Gateway:Request:Books
+POST http://localhost:9191/api/v1/books/request
+Content-Type: application/json
+
+{
+  "httpMethod": "POST",
+  "body": {
+    "booksID": ["f6c0cc33-f8b4-4d1d-aeec-fd14d62621ad"]
+  }
+}
+
+###Gateway:ChangeAvailability:Books
+POST http://localhost:9191/api/v1/books/availability
+Content-Type: application/json
+
+{
+  "httpMethod": "PATCH",
+  "body": {
+    "booksID": ["651ac4b6-f67f-4f64-a73e-4a864959be4f"]
+  }
+}
+
+###Gateway:GetAll:Requests
+POST http://localhost:9191/api/v1/requests
+Content-Type: application/json
+
+{
+  "httpMethod": "GET"
+}
+
+###Gateway:Create:Requests
+POST http://localhost:9191/api/v1/requests
+Content-Type: application/json
+
+{
+  "httpMethod": "POST",
+  "body": {
+    "booksID": ["651ac4b6-f67f-4f64-a73e-4a864959be4f"]
+  }
+}
+
+###Gateway:Create:Requests
+POST http://localhost:9191/api/v1/requests/d7fefb2e-86d2-4295-b0d7-2e68326d0339
+Content-Type: application/json
+
+{
+  "httpMethod": "DELETE"
+}
